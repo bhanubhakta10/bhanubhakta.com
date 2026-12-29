@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BHANU | Portfolio</title>
+  <meta name="description" content="BHANU: Dhamala Bhanu Bhakta, a student of Information, AI and Data Science in Tokyo, looking for internships.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+
+  <style>
+    /* 1. Colours and fonts: change them here only */
+    :root {
+      --paper: #F4F6F5;
+      --block: #FFFFFF;
+      --ink: #16201C;
+      --muted: #4C5953;
+      --rule: #C3CCC7;
+      --accent: #1F5A41;
+      --sun: #EDA62B;
+      --sans: "IBM Plex Sans", "IBM Plex Sans JP", sans-serif;
+    }
+
+    /* 2. Base: phone first */
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 0 20px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    p:lang(ja), dd :lang(ja) { line-height: 1.8; }
+    /* Break Japanese lines between phrases, not inside a word */
+    :lang(ja) { word-break: auto-phrase; }
+
+    h1, h2, h3 { margin: 0; line-height: 1.3; }
+    h2 { font-size: 1.375rem; font-weight: 600; }
+    h3 { font-size: 1.0625rem; font-weight: 600; }
+
+    p { max-width: 50ch; margin: 0; text-wrap: pretty; }
+    dl { margin: 0; }
+    a { color: var(--accent); text-underline-offset: 0.2em; }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* 3. Language: show one, hide the other */
+    html[lang="en"] .ja,
+    html[lang="ja"] .en { display: none; }
+
+    /* 4. Top: logo, menu, language */
+    .skip-link {
+      position: absolute;
+      top: -10rem;
+      left: 20px;
+      z-index: 1;
+      padding: 0.75rem 1rem;
+      background: var(--block);
+    }
+    .skip-link:focus { top: 0.5rem; }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding-top: 1rem;
+    }
+
+    /* The box cuts off the lower part of the sun, so it looks like a sunrise */
+    .logo {
+      position: relative;
+      z-index: 0;
+      justify-self: start;
+      overflow: hidden;
+      padding: 0.22em 0.5em 0 0;
+      font-size: 3.25rem;
+      font-weight: 700;
+      line-height: 0.7;
+      letter-spacing: -0.02em;
+    }
+    .logo::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: 0;
+      bottom: -0.42em;
+      width: 1em;
+      height: 1em;
+      border-radius: 50%;
+      background: var(--sun);
+    }
+
+    .toggle { display: flex; padding-bottom: 0.5rem; }
+    .toggle[hidden] { display: none; }
+    .toggle button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.625rem;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font: 500 0.875rem var(--sans);
+      cursor: pointer;
+    }
+    .toggle button + button { border-left: 0; }
+    .toggle button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--paper);
+    }
+
+    nav {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      border-top: 2px solid var(--ink);
+    }
+    nav a {
+      padding: 0.625rem 0;
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      /* The line under a link grows from left to right */
+      background: linear-gradient(var(--accent), var(--accent)) 0 85% / 0 2px no-repeat;
+    }
+    nav a:hover, nav a:focus-visible { background-size: 100% 2px; }
+
+    /* 5. Profile */
+    .profile { display: grid; gap: 1.75rem; padding: 2rem 0 2.5rem; }
+    .lead {
+      max-width: 22em;
+      margin-bottom: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .lead:lang(ja) { font-size: 1.3125rem; line-height: 1.6; }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.25rem; }
+    .button {
+      padding: 0.625rem 1.25rem;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--paper);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .button:hover { background: transparent; color: var(--accent); }
+    .actions a:not(.button) { padding: 0.625rem 0; }
+
+    /* 6. Sections: title, thin line, content */
+    section { padding: 2rem 0; border-top: 1px solid var(--rule); }
+    .title { margin-bottom: 1.25rem; }
+    .title p { margin-top: 0.25rem; color: var(--muted); font-size: 0.9375rem; }
+
+    /* 7. Blocks: white boxes with thin lines */
+    .block { margin: 0; border: 1px solid var(--rule); background: var(--block); }
+    .row { padding: 0.75rem 1rem; }
+    .facts .row { display: grid; grid-template-columns: 6rem 1fr; }
+    .facts dt { padding-top: 0.1rem; }
+    .row + .row { border-top: 1px solid var(--rule); }
+    dt, .label { color: var(--muted); font-size: 0.875rem; font-weight: 500; }
+    dd { max-width: 50ch; margin: 0; }
+
+    .timeline { margin-top: 1.25rem; }
+    .timeline dt { font-variant-numeric: tabular-nums; }
+
+    .cards, .pair { display: grid; gap: 1rem; }
+
+    .card { display: grid; grid-template-columns: 7rem 1fr; align-items: start; }
+    .card .picture { overflow: hidden; margin: 1rem 0 1rem 1rem; border: 1px solid var(--rule); }
+    .card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .card .text { padding: 0.875rem 1rem; }
+    .card .text > * + * { margin-top: 0.375rem; }
+    .card p { font-size: 0.9375rem; }
+    .card .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+
+    .card details { grid-column: 1 / -1; border-top: 1px solid var(--rule); font-size: 0.9375rem; }
+    summary { padding: 0.625rem 1rem; color: var(--accent); font-weight: 500; cursor: pointer; }
+    summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+    details dl { padding-bottom: 0.25rem; }
+    details .row { padding: 0.375rem 1rem; }
+    details .row + .row { border-top: 0; }
+
+    .block h3 { padding: 0.75rem 1rem; border-bottom: 1px solid var(--rule); }
+    .card h3 { padding: 0; border: 0; }
+    .languages { margin: 0; padding: 0; list-style: none; }
+    .languages li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 1rem; }
+    .languages li + li { border-top: 1px solid var(--rule); }
+    .languages .label { padding-top: 0.1rem; }
+
+    .contact a { display: block; padding: 0.875rem 1rem; text-decoration: none; }
+    .contact .value { text-decoration: underline; }
+    .contact a + a { border-top: 1px solid var(--rule); }
+    .contact a:hover { background: var(--paper); }
+    .contact .label { display: block; }
+
+    footer {
+      padding: 1.25rem 0 2rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    /* 8. Laptop */
+    @media (min-width: 768px) {
+      h2 { font-size: 1.5rem; }
+
+      header { grid-template-columns: 1fr auto auto; column-gap: 2rem; padding-top: 2rem; border-bottom: 2px solid var(--ink); }
+      .logo { font-size: 4.5rem; }
+      nav { grid-column: auto; gap: 1.5rem; border: 0; padding-bottom: 0.625rem; }
+      .toggle { order: 1; padding-bottom: 0.75rem; }
+
+      .profile { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 3rem 0; }
+      .lead { font-size: 2rem; line-height: 1.25; }
+      .lead:lang(ja) { font-size: 1.625rem; line-height: 1.6; }
+      .facts .row { grid-template-columns: 7.5rem 1fr; }
+
+      section { display: grid; grid-template-columns: 13rem minmax(0, 1fr); padding: 2.5rem 0; }
+      .title { margin: 0; padding-right: 1.5rem; }
+      .title + div { padding-left: 2rem; border-left: 1px solid var(--rule); }
+
+      .cards, .pair { grid-template-columns: 1fr 1fr; align-items: start; }
+      .card { grid-template-columns: 1fr; }
+      .card .picture { height: 8.5rem; margin: 0; border-width: 0 0 1px; }
+    }
+
+    /* 9. Wide screen */
+    @media (min-width: 1000px) {
+      .logo { font-size: 6rem; }
+      .contact { display: grid; grid-template-columns: 1.5fr 1fr 1fr; }
+      .contact a + a { border-top: 0; border-left: 1px solid var(--rule); }
+    }
+
+    /* 10. Motion: small, and only if the visitor's device allows it */
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      nav a { transition: background-size 0.25s; }
+      .button { transition: background-color 0.2s, color 0.2s; }
+      .card { transition: border-color 0.2s; }
+      .card img { transition: transform 0.4s; }
+      .card:hover { border-color: var(--accent); }
+      .card:hover img { transform: scale(1.04); }
+
+      .logo::after { animation: sunrise 1.1s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+      @keyframes sunrise { from { transform: translateY(65%); } }
+
+      /* Sections appear as you scroll. Older browsers just show them. */
+      @supports (animation-timeline: view()) {
+        .title, .title + div {
+          animation: appear linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 35%;
+        }
+        @keyframes appear { from { opacity: 0; transform: translateY(16px); } }
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main"><span class="en">Skip to main content</span><span class="ja" lang="ja">本文へ移動</span></a>
+
+  <header>
+    <h1 class="logo">BHANU</h1>
+    <!-- Hidden until JavaScript runs, because the buttons need it -->
+    <div class="toggle" role="group" aria-label="Language / 言語" hidden>
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+    </div>
+    <nav aria-label="Menu / メニュー">
+      <a href="#about"><span class="en">About</span><span class="ja" lang="ja">自己紹介</span></a>
+      <a href="#projects"><span class="en">Projects</span><span class="ja" lang="ja">制作物</span></a>
+      <a href="#skills"><span class="en">Skills</span><span class="ja" lang="ja">スキル</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="ja" lang="ja">連絡先</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="profile">
+      <div>
+        <p class="lead en">Student of Information, AI and Data Science, looking for internships in Tokyo.</p>
+        <p class="lead ja" lang="ja">情報・AI・データサイエンスを学ぶ学生です。東京でのインターンシップを希望しています。</p>
+        <p class="en">I'm building my foundations now and want to work in software, AI and data.</p>
+        <p class="ja" lang="ja">現在は基礎を固めている段階です。将来は、ソフトウェア開発、AI、データの分野で働くことを目指しています。</p>
+        <div class="actions">
+          <a class="button" href="mailto:contact.bhanubhakta@gmail.com"><span class="en">Email me</span><span class="ja" lang="ja">メールを送る</span></a>
+          <a href="#projects"><span class="en">See my projects</span><span class="ja" lang="ja">制作物を見る</span></a>
+        </div>
+      </div>
+      <dl class="block facts">
+        <div class="row">
+          <dt><span class="en">Name</span><span class="ja" lang="ja">氏名</span></dt>
+          <dd>Dhamala Bhanu Bhakta<br><span lang="ja">ダマラ バヌ バクタ</span></dd>
+        </div>
+        <div class="row">
+          <dt><span class="en">University</span><span class="ja" lang="ja">大学</span></dt>
+          <dd><span class="en">Daiichi Institute of Technology, Tokyo Ueno campus</span><span class="ja" lang="ja">第一工科大学 東京上野キャンパス</span></dd>
+        </div>
+        <div class="row">
+          <dt><span class="en">Graduation</span><span class="ja" lang="ja">卒業予定</span></dt>
+          <dd><span class="en">March 2029 (expected)</span><span class="ja" lang="ja">2029年3月</span></dd>
+        </div>
+        <div class="row">
+          <dt><span class="en">Japanese</span><span class="ja" lang="ja">日本語能力</span></dt>
+          <dd><span class="en">JLPT N1</span><span class="ja" lang="ja">日本語能力試験 N1</span></dd>
+        </div>
+        <div class="row">
+          <dt><span class="en">Looking for</span><span class="ja" lang="ja">希望</span></dt>
+          <dd><span class="en">Internships and 1&#8209;day work experiences in Tokyo</span><span class="ja" lang="ja">東京でのインターンシップ、1day仕事体験</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="title">
+        <h2 id="about-title"><span class="en">About</span><span class="ja" lang="ja">自己紹介</span></h2>
+        <p class="en">My path in Japan so far</p>
+        <p class="ja" lang="ja">来日してからの歩み</p>
+      </div>
+      <div>
+        <p class="en">I come from Nepal. I study in Japan, work part-time and lead my university photo circle.</p>
+        <p class="ja" lang="ja">ネパール出身です。日本で学びながらアルバイトをしており、大学の写真サークルの代表も務めています。</p>
+        <dl class="block facts timeline">
+          <div class="row">
+            <dt><span class="en">April 2023</span><span class="ja" lang="ja">2023年4月</span></dt>
+            <dd><span class="en">Came to Japan, knowing no Japanese</span><span class="ja" lang="ja">来日。日本語はまったくわかりませんでした</span></dd>
+          </div>
+          <div class="row">
+            <dt><span class="en">2025</span><span class="ja" lang="ja">2025年</span></dt>
+            <dd><span class="en">Passed JLPT N1</span><span class="ja" lang="ja">日本語能力試験N1に合格</span></dd>
+          </div>
+          <div class="row">
+            <dt><span class="en">May 2026</span><span class="ja" lang="ja">2026年5月</span></dt>
+            <dd><span class="en">1st place at an FPT Japan 1&#8209;day internship, run as a hackathon</span><span class="ja" lang="ja">FPTジャパンの1DAY仕事研修（ハッカソン形式）で1位</span></dd>
+          </div>
+          <div class="row">
+            <dt><span class="en">March 2029</span><span class="ja" lang="ja">2029年3月</span></dt>
+            <dd><span class="en">Expected graduation</span><span class="ja" lang="ja">卒業予定</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="title">
+        <h2 id="projects-title"><span class="en">Projects</span><span class="ja" lang="ja">制作物</span></h2>
+        <p class="en">What I have made</p>
+        <p class="ja" lang="ja">これまでに作ったもの</p>
+      </div>
+      <div class="cards">
+        <article class="block card">
+          <div class="picture"><img src="images/warikan-app.png" width="1280" height="800" alt="Wise Balance dashboard with sample data / サンプルデータを入れたWise Balanceの画面"></div>
+          <div class="text">
+            <h3>Wise Balance</h3>
+            <p class="en">Splits the cost of a trip or event and tracks who owes whom.</p>
+            <p class="ja" lang="ja">旅行やイベントの費用を割り勘し、誰が誰にいくら支払うかを管理するアプリです。</p>
+            <p class="meta">
+              <span class="label">HTML, CSS, JavaScript</span>
+              <a href="https://github.com/bhanubhakta10/warikan-app"><span class="en">Code on GitHub</span><span class="ja" lang="ja">GitHubでコードを見る</span></a>
+            </p>
+          </div>
+          <details>
+            <summary><span class="en">More about this app</span><span class="ja" lang="ja">このアプリについて詳しく</span></summary>
+            <dl>
+              <div class="row">
+                <dt><span class="en">Features</span><span class="ja" lang="ja">主な機能</span></dt>
+                <dd><span class="en">Add members and expenses in yen, split a cost equally or by amount, and record part payments.</span><span class="ja" lang="ja">メンバーと支出を円単位で登録し、均等または金額指定で割り勘できます。分割での支払いも記録できます。</span></dd>
+              </div>
+              <div class="row">
+                <dt><span class="en">Why this tech</span><span class="ja" lang="ja">技術を選んだ理由</span></dt>
+                <dd><span class="en">Data is saved in the browser, so no server is needed.</span><span class="ja" lang="ja">データはブラウザに保存するため、サーバーは必要ありません。</span></dd>
+              </div>
+            </dl>
+          </details>
+        </article>
+
+        <article class="block card">
+          <div class="picture"><img src="images/this-website-new.png" width="1280" height="800" alt="Top of this website / このウェブサイトの最初の画面"></div>
+          <div class="text">
+            <h3><span class="en">This website</span><span class="ja" lang="ja">このウェブサイト</span></h3>
+            <p class="en">One page about me, in English and Japanese. The code was written with the help of an AI assistant.</p>
+            <p class="ja" lang="ja">英語と日本語で私を紹介する1ページのサイトです。コードはAIアシスタントを使って作成しました。</p>
+            <p class="meta"><span class="label">HTML, CSS, JavaScript</span></p>
+          </div>
+          <details>
+            <summary><span class="en">More about this website</span><span class="ja" lang="ja">このサイトについて詳しく</span></summary>
+            <dl>
+              <div class="row">
+                <dt><span class="en">Problem</span><span class="ja" lang="ja">制作の背景</span></dt>
+                <dd><span class="en">Employers had no single place to see who I am, in English or Japanese.</span><span class="ja" lang="ja">採用担当の方に、私のことを英語でも日本語でもまとめて見ていただける場所がありませんでした。</span></dd>
+              </div>
+              <div class="row">
+                <dt><span class="en">What I did</span><span class="ja" lang="ja">担当したこと</span></dt>
+                <dd><span class="en">I set the requirements and chose the design.</span><span class="ja" lang="ja">要件の決定とデザインの選定を行いました。</span></dd>
+              </div>
+              <div class="row">
+                <dt><span class="en">Why this tech</span><span class="ja" lang="ja">技術を選んだ理由</span></dt>
+                <dd><span class="en">No framework, because one page does not need one.</span><span class="ja" lang="ja">1ページのみのサイトで必要がないため、フレームワークは使用していません。</span></dd>
+              </div>
+            </dl>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="title">
+        <h2 id="skills-title"><span class="en">Skills</span><span class="ja" lang="ja">スキル</span></h2>
+        <p class="en">What I am learning, and the languages I speak</p>
+        <p class="ja" lang="ja">学んでいることと、話せる言語</p>
+      </div>
+      <div class="pair">
+        <div class="block">
+          <h3>IT</h3>
+          <dl>
+            <div class="row">
+              <dt><span class="en">Studying now</span><span class="ja" lang="ja">学習中</span></dt>
+              <dd><span class="en">FE exam topics (<span lang="ja">基本情報技術者試験</span>)</span><span class="ja" lang="ja">基本情報技術者試験の出題範囲</span></dd>
+            </div>
+            <div class="row">
+              <dt><span class="en">At university</span><span class="ja" lang="ja">大学の授業</span></dt>
+              <dd><span class="en">Java, algorithms in C, data science</span><span class="ja" lang="ja">Java、C言語によるアルゴリズム、データサイエンス</span></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="block">
+          <h3><span class="en">Languages</span><span class="ja" lang="ja">言語</span></h3>
+          <ul class="languages">
+            <li><span class="en">Nepali</span><span class="ja" lang="ja">ネパール語</span> <span class="label"><span class="en">Native</span><span class="ja" lang="ja">母語</span></span></li>
+            <li><span class="en">Japanese</span><span class="ja" lang="ja">日本語</span> <span class="label">JLPT N1</span></li>
+            <li><span class="en">English</span><span class="ja" lang="ja">英語</span> <span class="label"><span class="en">Business</span><span class="ja" lang="ja">ビジネスレベル</span></span></li>
+            <li><span class="en">Hindi</span><span class="ja" lang="ja">ヒンディー語</span> <span class="label"><span class="en">Conversational</span><span class="ja" lang="ja">日常会話レベル</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="title">
+        <h2 id="contact-title"><span class="en">Contact</span><span class="ja" lang="ja">連絡先</span></h2>
+        <p class="en">Email is the best way to reach me.</p>
+        <p class="ja" lang="ja">ご連絡はメールでお願いいたします。</p>
+      </div>
+      <div>
+        <div class="block contact">
+          <a href="mailto:contact.bhanubhakta@gmail.com"><span class="label"><span class="en">Email</span><span class="ja" lang="ja">メールアドレス</span></span><span class="value">contact.bhanubhakta@gmail.com</span></a>
+          <a href="https://github.com/bhanubhakta10"><span class="label">GitHub</span><span class="value">bhanubhakta10</span></a>
+          <a href="https://www.linkedin.com/in/bhanubhakta10/"><span class="label">LinkedIn</span><span class="value">bhanubhakta10</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="en">Last updated: <time datetime="2026-12-30">30 December 2026</time></span>
+    <span class="ja" lang="ja">最終更新日：<time datetime="2026-12-30">2026年12月30日</time></span>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".toggle");
+    const buttons = toggle.querySelectorAll("button");
+
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", button.dataset.lang === language);
+      }
+    }
+
+    for (const button of buttons) {
+      button.addEventListener("click", function () {
+        setLanguage(button.dataset.lang);
+        // Some browsers block storage. The toggle still works without it.
+        try { localStorage.setItem("language", button.dataset.lang); } catch {}
+      });
+    }
+
+    try {
+      if (localStorage.getItem("language") === "ja") setLanguage("ja");
+    } catch {}
+
+    toggle.hidden = false;
+  </script>
+</body>
+</html>
